@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* E-commerce Design System with distinct User & Admin themes */
+/* All colors MUST be HSL */
+
+@layer base {
+  :root {
+    /* Base theme colors */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 178 84% 32%;
+    --radius: 0.75rem;
+
+    /* USER THEME: Teal primary + Orange accent (friendly & vibrant) */
+    --user-primary: 178 84% 32%;        /* Teal #0ea5a4 */
+    --user-primary-foreground: 0 0% 100%;
+    --user-primary-hover: 178 84% 28%;
+    --user-accent: 24 95% 53%;           /* Orange #fb923c */
+    --user-accent-foreground: 0 0% 100%;
+    --user-accent-hover: 24 95% 48%;
+    --user-secondary: 178 30% 96%;
+    --user-secondary-foreground: 178 84% 15%;
+    --user-muted: 210 40% 96.1%;
+    --user-muted-foreground: 215.4 16.3% 46.9%;
+    --user-gradient: linear-gradient(135deg, hsl(178 84% 32%), hsl(24 95% 53%));
+
+    /* ADMIN THEME: Indigo primary + Amber accent (professional & confident) */
+    --admin-primary: 238 84% 58%;        /* Indigo #4f46e5 */
+    --admin-primary-foreground: 0 0% 100%;
+    --admin-primary-hover: 238 84% 52%;
+    --admin-accent: 45 97% 54%;          /* Amber #f59e0b */
+    --admin-accent-foreground: 0 0% 0%;
+    --admin-accent-hover: 45 97% 48%;
+    --admin-secondary: 238 20% 96%;
+    --admin-secondary-foreground: 238 84% 25%;
+    --admin-muted: 217.2 32.6% 17.5%;
+    --admin-muted-foreground: 215 20.2% 65.1%;
+    --admin-gradient: linear-gradient(135deg, hsl(238 84% 58%), hsl(45 97% 54%));
+    --admin-background: 240 10% 3.9%;
+    --admin-card: 240 10% 3.9%;
+
+    /* Semantic colors */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 43 96% 56%;
+    --warning-foreground: 0 0% 0%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    /* Default to user theme */
+    --primary: var(--user-primary);
+    --primary-foreground: var(--user-primary-foreground);
+    --primary-hover: var(--user-primary-hover);
+    --accent: var(--user-accent);
+    --accent-foreground: var(--user-accent-foreground);
+    --accent-hover: var(--user-accent-hover);
+    --secondary: var(--user-secondary);
+    --secondary-foreground: var(--user-secondary-foreground);
+    --muted: var(--user-muted);
+    --muted-foreground: var(--user-muted-foreground);
+
+    /* Animations & Effects */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--primary) / 0.2);
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.15);
+    
+    /* Background patterns and gradients */
+    --bg-pattern-light: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230ea5a4' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    --bg-gradient-user: linear-gradient(135deg, hsl(178 84% 97%) 0%, hsl(24 95% 97%) 100%);
+    --bg-gradient-admin: linear-gradient(135deg, hsl(238 84% 97%) 0%, hsl(45 97% 97%) 100%);
+  }
+
+  /* Admin theme override */
+  .admin-theme {
+    --primary: var(--admin-primary);
+    --primary-foreground: var(--admin-primary-foreground);
+    --primary-hover: var(--admin-primary-hover);
+    --accent: var(--admin-accent);
+    --accent-foreground: var(--admin-accent-foreground);
+    --accent-hover: var(--admin-accent-hover);
+    --secondary: var(--admin-secondary);
+    --secondary-foreground: var(--admin-secondary-foreground);
+    --muted: var(--admin-muted);
+    --muted-foreground: var(--admin-muted-foreground);
+    --background: var(--admin-background);
+    --card: 240 5% 9%;
+    --card-foreground: 0 0% 95%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-image: var(--bg-pattern-light);
+  }
+  
+  /* Beautiful page backgrounds */
+  .page-background {
+    @apply relative min-h-screen;
+    background: linear-gradient(135deg, hsl(178 84% 97%) 0%, hsl(24 95% 98%) 50%, hsl(178 30% 98%) 100%);
+    background-attachment: fixed;
+  }
+  
+  .page-background::before {
+    content: '';
+    @apply absolute inset-0 opacity-30;
+    background-image: 
+      radial-gradient(circle at 20% 50%, hsl(178 84% 32% / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, hsl(24 95% 53% / 0.1) 0%, transparent 50%);
+  }
+  
+  .admin-page-background {
+    @apply relative min-h-screen;
+    background: linear-gradient(135deg, hsl(238 84% 97%) 0%, hsl(45 97% 98%) 50%, hsl(238 20% 98%) 100%);
+    background-attachment: fixed;
+  }
+  
+  .admin-page-background::before {
+    content: '';
+    @apply absolute inset-0 opacity-20;
+    background-image: 
+      radial-gradient(circle at 20% 50%, hsl(238 84% 58% / 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, hsl(45 97% 54% / 0.15) 0%, transparent 50%);
+  }
+}

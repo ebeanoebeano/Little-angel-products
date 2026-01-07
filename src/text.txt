@@ -1,0 +1,2 @@
+make this react component more beautiful, modern, industry level standard, and responsive. Add icons from lucid and animations from framer motion when necessary. 
+MAINTAIN ALL IMPORTS AND CURRENT FUNCTIONALITY
